@@ -105,3 +105,6 @@ feature — it records the release a machine was installed at.
   Battlefield 6's Javelin anti-cheat, which requires lanzaboote on the NixOS
   side. Gets `custom.rebootToWindows` and its own ESP, so no bootloader
   mirroring.
+- **vidar** — ASUS Zenbook S14 UX5406AA (Panther Lake) laptop, NixOS only, LUKS
+  root. Needs a recent kernel, see `modules/features/zenbook.nix`. Staged as
+  `modules/hosts/_vidar` until its `_hardware.nix` is generated during install.
