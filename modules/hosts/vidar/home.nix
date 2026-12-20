@@ -9,6 +9,8 @@
       devInit
       niri
       noctalia
+      pixelShift
+      screenOff
     ];
 
     home.username = "tyler";
