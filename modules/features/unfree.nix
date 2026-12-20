@@ -4,6 +4,8 @@
     nixpkgs.config.allowUnfreePredicate =
       pkg:
       builtins.elem (lib.getName pkg) [
+        "claude-code"
+        "docker-sbx"
         "nvidia-x11"
         "nvidia-settings"
         "nvidia-persistenced"

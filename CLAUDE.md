@@ -82,6 +82,11 @@ would otherwise replace `~/.config/niri` with a read-only store directory.
 **Unfree packages** are allowed by name in `modules/features/unfree.nix` only.
 The predicate is a single function, so setting it elsewhere conflicts.
 
+**Dev shells** live in `modules/dev-shells.nix`; .NET is system-wide instead,
+in `modules/features/dotnet.nix`. Longer shell scripts live in
+`scripts/` and are packaged with `writeShellApplication`. See
+`docs/dev-environments.md`.
+
 **Keep nix files free of comments** unless there is a very good reason. Put
 rationale in commit messages, `docs/` or the host's README.
 
