@@ -133,7 +133,8 @@ If the brightness keys do nothing, look at `journalctl -k -b | grep -i backlight
 and try `xe.enable_dpcd_backlight=3` in `modules/features/zenbook.nix`.
 
 Then commit and push the hardware config, so it is not only on this disk.
-Pushing needs a GitHub login (`nix run nixpkgs#gh -- auth login`):
+Pushing needs a GitHub login: run `gh auth login`, choose HTTPS, and answer No
+to authenticating Git, because home-manager already sets that up:
 
 ```bash
 cd ~/nixos

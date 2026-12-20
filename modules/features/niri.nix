@@ -15,6 +15,7 @@
       alacritty
       xwayland-satellite
       brightnessctl
+      wl-clipboard
     ];
   };
 
