@@ -18,10 +18,7 @@
   flake.nixosModules.logitech = { pkgs, ... }: {
     services.ratbagd.enable = true;
 
-    hardware.logitech.wireless = {
-      enable = true;
-      enableGraphical = true; # solaar
-    };
+    programs.solaar.enable = true;
 
     environment.systemPackages = [ pkgs.piper ];
   };

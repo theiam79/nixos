@@ -1,66 +1,41 @@
-{ inputs, ... }:
+{ ... }:
 {
+  # Package and module come from nixpkgs and home-manager.
+  #
+  # noctalia only WARNS about settings it does not know, at build time, and
+  # then ignores them. After editing or updating, check for warnings with:
+  #   noctalia config validate ~/.config/noctalia/config.toml
   flake.homeModules.noctalia = {
-    imports = [ inputs.noctalia.homeModules.default ];
-
-    # Renamed from programs.noctalia-shell upstream. Settings are now written
-    # as TOML to ~/.config/noctalia/config.toml (was JSON), and validateConfig
-    # (default true) checks them against the real schema at build time.
     programs.noctalia = {
       enable = true;
       settings = {
-        bar = {
+        bar.main = {
           position = "top";
-          widgets = {
-            left = [
-              {
-                id = "SystemMonitor";
-                showCpuTemp = true;
-                showCpuUsage = true;
-                showMemoryUsage = true;
-              }
-              {
-                id = "ActiveWindow";
-                showIcon = true;
-                maxWidth = 145;
-              }
-              {
-                id = "MediaMini";
-                maxWidth = 145;
-              }
-            ];
-            center = [
-              {
-                id = "Workspace";
-                labelMode = "name";
-                hideUnoccupied = false;
-              }
-            ];
-            right = [
-              # ScreenRecorder removed: its portal-based capture needs a
-              # working xdg-desktop-portal ScreenCast backend, which niri
-              # does not get reliably at startup (niri#2399). Unused anyway.
-              { id = "Tray"; }
-              { id = "Battery"; }
-              { id = "Volume"; }
-              {
-                id = "Clock";
-                formatHorizontal = "HH:mm ddd, MMM dd";
-              }
-              { id = "ControlCenter"; }
-            ];
+          start = [ "cpu" "temp" "ram" "active_window" "media" ];
+          center = [ "workspaces" ];
+          end = [ "tray" "battery" "volume" "clock" "control-center" ];
+        };
+
+        widget = {
+          active_window.max_length = 145;
+          media.max_length = 145;
+          clock.format = "{:%H:%M %a, %b %d}";
+          # Show workspace names, and keep empty workspaces visible.
+          workspaces = {
+            show_labels = true;
+            label_source = "name";
+            hide_when_empty = false;
           };
         };
-        colorSchemes = {
-          darkMode = true;
-          predefinedScheme = "Tokyo Night";
+
+        theme = {
+          mode = "dark";
+          source = "builtin";
+          builtin = "Tokyo-Night";
         };
-        ui = {
-          fontDefault = "JetBrainsMono Nerd Font Propo";
-        };
-        dock = {
-          enabled = false;
-        };
+
+        shell.font_family = "JetBrainsMono Nerd Font Propo";
+        dock.enabled = false;
       };
     };
   };

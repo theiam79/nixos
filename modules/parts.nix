@@ -8,10 +8,13 @@
   systems = [ "x86_64-linux" ];
 
   perSystem = { pkgs, ... }: {
-    formatter = pkgs.nixpkgs-fmt;
+    # Skip generated files, so they can be regenerated verbatim.
+    formatter = pkgs.nixfmt-tree.override {
+      settings.global.excludes = [ "*/_hardware.nix" ];
+    };
 
     devShells.default = pkgs.mkShell {
-      packages = with pkgs; [ nil nixpkgs-fmt nvd ];
+      packages = with pkgs; [ nil nixfmt nvd ];
     };
   };
 }

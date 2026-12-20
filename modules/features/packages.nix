@@ -6,7 +6,7 @@
       ripgrep
       tree
       nil
-      nixpkgs-fmt
+      nixfmt
       nodejs
       gcc
       bitwarden-desktop

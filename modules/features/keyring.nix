@@ -23,7 +23,7 @@
 
     environment.systemPackages = with pkgs; [
       # Prompter for Secret Service requests outside a full desktop session.
-      gcr
+      gcr_4
       # secret-tool, for checking the keyring actually unlocked and for
       # putting the BWS token in by hand.
       libsecret
