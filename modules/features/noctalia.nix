@@ -44,6 +44,32 @@
         dock.enabled = false;
 
         lockscreen.lock_before_suspend = false;
+
+        shell.session.actions = [
+          {
+            action = "lock";
+            command = "swaylock -f";
+            shortcut = "1";
+          }
+          {
+            action = "logout";
+            shortcut = "2";
+          }
+          {
+            action = "lock_and_suspend";
+            command = "systemctl suspend";
+            shortcut = "3";
+          }
+          {
+            action = "reboot";
+            shortcut = "4";
+          }
+          {
+            action = "shutdown";
+            variant = "destructive";
+            shortcut = "5";
+          }
+        ];
       };
     };
   };
