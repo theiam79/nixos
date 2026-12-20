@@ -1,0 +1,10 @@
+// vidar (Zenbook S14) — host-specific niri config.
+// Symlinked to ~/.config/niri/host.kdl and included from config.kdl.
+// Editable in place: change, save, niri reloads. No rebuild needed.
+
+// 2880x1800 panel. Scale 2 gives a 1440x900 workspace; 1.75 gives about
+// 1645x1028 if that feels cramped. No mode is set, so niri picks the panel's
+// preferred one -- `niri msg outputs` should show 120 Hz.
+output "eDP-1" {
+    scale 2
+}

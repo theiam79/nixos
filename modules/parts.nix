@@ -1,0 +1,22 @@
+{ inputs, ... }:
+{
+  imports = [
+    inputs.home-manager.flakeModules.home-manager
+  ];
+
+  systems = [ "x86_64-linux" ];
+
+  perSystem = { pkgs, ... }: {
+    formatter = pkgs.nixfmt-tree.override {
+      settings.global.excludes = [ "*/_hardware.nix" ];
+    };
+
+    devShells.default = pkgs.mkShell {
+      packages = with pkgs; [
+        nil
+        nixfmt
+        nvd
+      ];
+    };
+  };
+}
