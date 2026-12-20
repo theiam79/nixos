@@ -11,7 +11,7 @@
           IdentitiesOnly = true;
         };
         "exe.dev *.exe.xyz" = {
-          HostKeyAlgorithms = "-*-cert-v01@openssh.com";
+          HostKeyAlgorithms = "ssh-ed25519";
           IdentityFile = "~/.ssh/exe.pub";
           IdentitiesOnly = true;
         };
