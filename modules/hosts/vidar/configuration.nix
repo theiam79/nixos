@@ -21,6 +21,7 @@
       claude
       dockerSandboxes
       dotnet
+      flatpak
     ];
 
     networking.hostName = "vidar";
