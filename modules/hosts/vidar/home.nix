@@ -12,6 +12,7 @@
       noctalia
       pixelShift
       screenOff
+      micMuteLed
     ];
 
     home.username = "tyler";
