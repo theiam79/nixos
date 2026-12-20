@@ -76,7 +76,14 @@ edited and reloaded without a rebuild. `config.kdl` is shared and ends with
 `include optional=true "host.kdl"`; the per-host file is symlinked to
 `host.kdl` based on `osConfig.networking.hostName`. This assumes home-manager
 runs as a NixOS module (it reads `osConfig`). The repo is expected at
-`~/nixos`.
+`~/nixos`. Link the whole `niri` directory, never single files: home-manager
+would otherwise replace `~/.config/niri` with a read-only store directory.
+
+**Unfree packages** are allowed by name in `modules/features/unfree.nix` only.
+The predicate is a single function, so setting it elsewhere conflicts.
+
+**Keep nix files free of comments** unless there is a very good reason. Put
+rationale in commit messages, `docs/` or the host's README.
 
 **Home-manager is a NixOS module**, wired up by
 `modules/features/home-manager.nix`; hosts set

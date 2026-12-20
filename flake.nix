@@ -12,8 +12,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Secure Boot for uller. Upstream recommends pinning to a release tag
-    # rather than tracking master; flake.lock pins it either way.
     lanzaboote = {
       url = "github:nix-community/lanzaboote";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -1,11 +1,5 @@
 { ... }:
 {
-  # One-shot reboot into Windows by setting the UEFI BootNext variable.
-  #
-  # Windows boots through its own firmware entry, so nothing is copied and the
-  # measured boot path is unchanged -- unlike chainloading a mirrored
-  # bootloader. Going the other way needs nothing: NixOS stays first in
-  # BootOrder, so a normal reboot from Windows lands back here.
   flake.nixosModules.rebootToWindows =
     {
       config,
@@ -29,9 +23,6 @@
 
       config = lib.mkIf cfg.enable {
         environment.systemPackages = [
-          # The wrapper below carries its own efibootmgr, but put it on PATH
-          # too: inspecting and reordering UEFI boot entries by hand is
-          # routine on a dual-boot machine.
           pkgs.efibootmgr
 
           (pkgs.writeShellApplication {

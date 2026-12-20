@@ -145,5 +145,4 @@ git push
 
 - hodur and uller share this `flake.lock`. Build each one and read its
   `nvd diff` before switching, because their next rebuild updates everything.
-- Secure Boot: follow `modules/features/secure-boot.nix`, then import
-  `secureBoot` here.
+- Secure Boot: follow `docs/secure-boot.md`.

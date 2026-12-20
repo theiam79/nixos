@@ -1,7 +1,6 @@
 { inputs, ... }:
 {
   imports = [
-    # Adds home-manager options to flake-parts.
     inputs.home-manager.flakeModules.home-manager
   ];
 

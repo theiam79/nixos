@@ -10,7 +10,6 @@
       nodejs
       gcc
       bitwarden-desktop
-      # Used to review a built system against the running one before switching.
       nvd
     ];
   };

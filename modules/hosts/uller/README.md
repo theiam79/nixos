@@ -7,8 +7,8 @@ booting Windows 11 from a separate disk with its own ESP.
 
 Secure Boot is enforced in firmware because Battlefield 6's Javelin anti-cheat
 requires it, so systemd-boot is replaced by lanzaboote (`secureBoot`). Key
-enrollment is a manual one-time step -- the order is in the comment block at
-the top of `modules/features/secure-boot.nix`.
+enrollment is a manual one-time step -- the order is in
+`docs/secure-boot.md`.
 
 Windows is never chainloaded from the NixOS ESP, so `windowsBoot` is
 deliberately not imported -- unlike hodur. Switching to Windows goes through
@@ -37,6 +37,19 @@ partitioners -- it presents as unformatted space.
 
 Any shared data disk must be NTFS. Keep the Steam library on ext4/btrfs;
 Proton on NTFS breaks on case sensitivity, permissions and symlinks.
+
+`/mnt/bulk` is mounted `nofail` with automount, so a missing or dirty disk
+cannot block boot. The Windows system disk and the Gjallar game disk are left
+unmounted on purpose.
+
+## GPU and peripherals
+
+- The RTX 5070 Ti needs the open kernel modules (`hardware.nvidia.open`) and
+  driver 570 or newer. The proprietary modules do not support it.
+- RGB: `openrgb --list-devices` shows what is detected. `motherboard = "amd"`
+  is what makes the RAM lighting reachable.
+- Logitech: `ratbagctl list` shows supported mice. Most keep their profiles in
+  onboard memory, so settings made in Windows carry over.
 
 ## Monitors
 
