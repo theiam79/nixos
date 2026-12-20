@@ -4,6 +4,7 @@
     nixpkgs.config.allowUnfreePredicate =
       pkg:
       builtins.elem (lib.getName pkg) [
+        "bws"
         "claude-code"
         "docker-sbx"
         "nvidia-x11"
