@@ -6,5 +6,5 @@
 // 1645x1028 if that feels cramped. No mode is set, so niri picks the panel's
 // preferred one -- `niri msg outputs` should show 120 Hz.
 output "eDP-1" {
-    scale 2
+    scale 1.25
 }
