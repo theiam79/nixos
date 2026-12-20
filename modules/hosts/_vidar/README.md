@@ -3,6 +3,14 @@
 ASUS Zenbook S14 UX5406AA: Core Ultra 9 386H (Panther Lake), 32 GB RAM,
 2880x1800 120 Hz OLED. NixOS only, LUKS-encrypted root, zram, no hibernation.
 
+## Why the `zenbook` feature
+
+- **Latest kernel:** the NixOS default (6.18) is too old. Owners report the
+  GPU [failing on 6.19 and working on 7.0](https://bbs.archlinux.org/viewtopic.php?id=313162),
+  and [no internal audio on 7.1](https://github.com/thesofproject/linux/issues/5857).
+  Drop it once the default is 7.2 or newer.
+- **`xe.enable_dpcd_backlight=1`:** brightness control does nothing without it.
+
 ## Install
 
 **This erases the whole disk.**

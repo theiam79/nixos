@@ -16,7 +16,6 @@
     environment.systemPackages = with pkgs; [
       alacritty
       xwayland-satellite
-      # The brightness keys in config.kdl call it.
       brightnessctl
     ];
   };
@@ -49,11 +48,8 @@
     {
       programs.fuzzel.enable = true;
 
-      # Bound to Super+Alt+L in config.kdl. Its PAM service comes from the
-      # NixOS niri module.
       programs.swaylock.enable = true;
 
-      # Lock before suspend, so opening the lid lands on the lock screen.
       services.swayidle = {
         enable = true;
         events.before-sleep = "${lib.getExe pkgs.swaylock} -f";

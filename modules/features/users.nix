@@ -7,7 +7,6 @@
         "wheel"
         "networkmanager"
       ];
-      # Pinned so home directories keep their ownership across reinstalls.
       uid = 1000;
     };
 

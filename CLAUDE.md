@@ -106,5 +106,5 @@ feature — it records the release a machine was installed at.
   side. Gets `custom.rebootToWindows` and its own ESP, so no bootloader
   mirroring.
 - **vidar** — ASUS Zenbook S14 UX5406AA (Panther Lake) laptop, NixOS only, LUKS
-  root. Needs a recent kernel, see `modules/features/zenbook.nix`. Staged as
+  root. Needs a recent kernel, see the host's README. Staged as
   `modules/hosts/_vidar` until its `_hardware.nix` is generated during install.

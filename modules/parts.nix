@@ -8,7 +8,6 @@
   systems = [ "x86_64-linux" ];
 
   perSystem = { pkgs, ... }: {
-    # Skip generated files, so they can be regenerated verbatim.
     formatter = pkgs.nixfmt-tree.override {
       settings.global.excludes = [ "*/_hardware.nix" ];
     };
