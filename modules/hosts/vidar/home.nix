@@ -7,6 +7,7 @@
       git
       packages
       devInit
+      mise
       niri
       noctalia
       pixelShift
