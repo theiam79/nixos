@@ -10,7 +10,8 @@ to follow on the machine. Core Ultra 9 386H (Panther Lake), 32 GB RAM,
 
 - New host `vidar`, composed from existing features like hodur, plus zram,
   keyring and a new `zenbook` feature.
-- README with the steps: Windows prep, USB, partitioning, install, checks.
+- README with the steps: BIOS update, partitioning, install, checks.
+- Fix the repo warts listed under Cleanup, for all hosts.
 
 ## Non-goals
 
@@ -28,8 +29,6 @@ to follow on the machine. Core Ultra 9 386H (Panther Lake), 32 GB RAM,
 - The installer may need `nomodeset`. Wi-Fi in the installer is unconfirmed.
 - The authoring machine has no Nix: the lock update and first evaluation
   happen on the laptop. flake.lock is shared with uller and hodur.
-- The shared locale feature sets the RTC to local time for dual boot; vidar
-  overrides it to UTC.
 - The repo must live at `~/nixos` for the niri symlink.
 
 ## Approaches
@@ -47,6 +46,16 @@ to follow on the machine. Core Ultra 9 386H (Panther Lake), 32 GB RAM,
 - `modules/hosts/_vidar/`: staged so import-tree skips it until
   `_hardware.nix` is generated, then renamed to `vidar` during install.
 - `config/niri/hosts/vidar.kdl`: eDP-1 at 2880x1800, 120 Hz, scale 2.
+
+## Cleanup
+
+- The niri config spawns `swaylock` and `brightnessctl`, but nothing in the
+  repo installs either, and nothing locks the screen before suspend.
+- The RTC-in-local-time setting is in the shared locale feature but only
+  suits dual-boot hosts. Move it to its own feature.
+- Every host repeats the same eight core imports. Group them as `base`.
+- Stale docs: uller "not yet added", "both hosts" comments, and a pointer to
+  a README that does not exist.
 
 ## Left to the builder
 
