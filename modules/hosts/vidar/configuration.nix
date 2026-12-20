@@ -13,6 +13,7 @@
       keyring
       zenbook
       secureBoot
+      howdy
 
       unfree
       nixLd
@@ -23,6 +24,9 @@
     ];
 
     networking.hostName = "vidar";
+
+    services.howdy.settings.video.device_path =
+      "/dev/v4l/by-path/pci-0000:00:14.0-usb-0:5:1.2-video-index0";
 
     system.stateVersion = "26.11";
 
