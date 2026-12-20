@@ -12,6 +12,7 @@
       battery
       keyring
       zenbook
+      secureBoot
     ];
 
     networking.hostName = "vidar";
