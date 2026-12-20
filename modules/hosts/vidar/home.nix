@@ -6,6 +6,7 @@
       ssh
       git
       packages
+      devInit
       niri
       noctalia
     ];

@@ -13,6 +13,13 @@
       keyring
       zenbook
       secureBoot
+
+      unfree
+      nixLd
+      containers
+      claude
+      dockerSandboxes
+      dotnet
     ];
 
     networking.hostName = "vidar";
