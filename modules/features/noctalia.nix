@@ -48,6 +48,10 @@
 
         shell.font_family = "JetBrainsMono Nerd Font Propo";
         dock.enabled = false;
+
+        # swaylock does this, via swayidle in the niri feature. niri accepts
+        # only one locker, so with both on they race at every suspend.
+        lockscreen.lock_before_suspend = false;
       };
     };
   };

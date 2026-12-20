@@ -10,15 +10,17 @@ ASUS Zenbook S14 UX5406AA: Core Ultra 9 386H (Panther Lake), 32 GB RAM,
 ### 1. Prepare
 
 - Update the BIOS from Windows (MyASUS or ASUS's support page).
+- Check the branch is on GitHub. This must print a line:
+  `git ls-remote --heads https://github.com/theiam79/nixos.git feat/vidar-zenbook-s14`
 - Write the NixOS **minimal** ISO, x86_64, to a USB stick.
 - In the BIOS setup (F2 at power-on), disable Secure Boot. The NixOS ISO is
   not signed for it. Esc at power-on normally opens the boot menu.
 
 ### 2. Boot and get online
 
-At the NixOS boot menu press `e`, add `nomodeset` to the end of the line, and
-boot. The installer's kernel may be too old for this GPU and can hang without
-it. The installed system does not need it.
+In the NixOS boot menu choose **Options**, then **No modesetting**, then the
+installer entry. The installer's kernel may be too old for this GPU and can
+hang otherwise. The installed system does not need this.
 
 ```bash
 sudo -i
@@ -64,7 +66,6 @@ mount -o umask=0077 "${DISK}p1" /mnt/boot
 export NIX_CONFIG="experimental-features = nix-command flakes"
 nixos-generate-config --root /mnt
 
-nix shell nixpkgs#git          # the minimal ISO has no git
 mkdir -p /mnt/home/tyler
 git clone -b feat/vidar-zenbook-s14 https://github.com/theiam79/nixos.git \
   /mnt/home/tyler/nixos
@@ -102,6 +103,9 @@ Remove the USB stick, enter the disk passphrase, then log in as `tyler`.
 
 ## First boot
 
+The Wi-Fi network from the installer is not carried over: press Super+Return
+for a terminal and run `nmtui` to join it again. Then check:
+
 | Check | Good result |
 |---|---|
 | `uname -r` | 7.2 or newer |
@@ -110,20 +114,28 @@ Remove the USB stick, enter the disk passphrase, then log in as `tyler`.
 | Brightness keys | panel dims and brightens |
 | `nmcli device`, `bluetoothctl show` | Wi-Fi connected, controller present |
 | Super+Alt+L | locks, and your password unlocks it |
+| `nix shell nixpkgs#v4l-utils -c v4l2-ctl --list-devices` | the webcam is listed |
 | `systemctl suspend` | wakes up locked, with Wi-Fi back |
 
 Audio on this model was fixed upstream only recently. If it is missing, start
 with `journalctl -k -b | grep -iE 'sof|soundwire|cs42l43|cs35l56'` and
 https://github.com/thesofproject/linux/issues/5857.
 
-Then commit the hardware config:
+If the brightness keys do nothing, look at `journalctl -k -b | grep -i backlight`
+and try `xe.enable_dpcd_backlight=3` in `modules/features/zenbook.nix`.
+
+Then commit and push the hardware config, so it is not only on this disk.
+Pushing needs a GitHub login (`nix run nixpkgs#gh -- auth login`):
 
 ```bash
 cd ~/nixos
 git add -A && git commit -m "feat: activate vidar"
+git push
 ```
 
 ## Later
 
+- hodur and uller share this `flake.lock`. Build each one and read its
+  `nvd diff` before switching, because their next rebuild updates everything.
 - Secure Boot: follow `modules/features/secure-boot.nix`, then import
   `secureBoot` here.
