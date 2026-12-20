@@ -54,6 +54,10 @@ config/niri/hosts/<name>.kdl    # per-host niri overrides
 them by name (`imports = with self.nixosModules; [ niri battery ]`), so files
 can be moved or renamed freely.
 
+**`base` is what every host gets** (`modules/features/base.nix`): home-manager,
+nix settings, boot, locale, networking, users, fonts, audio. Add to it only
+when every host needs the feature.
+
 **One file spans both classes.** A feature with system *and* home-manager parts
 declares both in the same file — see `modules/features/niri.nix`. Do not split
 a feature across two trees.
@@ -81,7 +85,8 @@ runs as a NixOS module (it reads `osConfig`). The repo is expected at
 ### Adding a host
 
 1. `modules/hosts/<name>/default.nix` — `flake.nixosConfigurations.<name>`
-2. `modules/hosts/<name>/configuration.nix` — compose features, set
+2. `modules/hosts/<name>/configuration.nix` — import `base` plus optional
+   features, set
    `networking.hostName` and its own `system.stateVersion`
 3. `modules/hosts/<name>/home.nix` — compose home features
 4. `modules/hosts/<name>/_hardware.nix` — from `nixos-generate-config`
@@ -95,7 +100,7 @@ feature — it records the release a machine was installed at.
 - **hodur** — Intel laptop. Dual-boots Windows on a separate ESP; the Windows
   bootloader is mirrored into the NixOS ESP (`custom.windowsBoot`) so the other
   user of this machine gets a cold-boot menu.
-- **uller** — desktop, not yet added. RTX 5070 Ti (Blackwell: open kernel
+- **uller** — desktop. RTX 5070 Ti (Blackwell: open kernel
   modules are mandatory), dual-boots Windows 11 with Secure Boot enforced for
   Battlefield 6's Javelin anti-cheat, which requires lanzaboote on the NixOS
   side. Gets `custom.rebootToWindows` and its own ESP, so no bootloader

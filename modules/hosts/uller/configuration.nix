@@ -4,14 +4,8 @@
     imports = with self.nixosModules; [
       ./_hardware.nix
 
-      homeManager
-      nixSettings
-      boot
-      locale
-      networking
-      users
-      fonts
-      audio
+      base
+      rtcLocalTime
       unfree
       zram
 

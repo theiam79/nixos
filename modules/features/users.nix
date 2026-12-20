@@ -4,8 +4,7 @@
     users.users.tyler = {
       isNormalUser = true;
       extraGroups = [ "wheel" "networkmanager" ];
-      # Pinned so an existing home directory keeps its ownership after the
-      # theiam79 -> tyler rename. See the note in README about `mv`ing it.
+      # Pinned so home directories keep their ownership across reinstalls.
       uid = 1000;
     };
 

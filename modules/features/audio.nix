@@ -1,7 +1,6 @@
 { ... }:
 {
-  # Neither host had any audio stack configured before; niri pulls in no
-  # sound server of its own.
+  # niri pulls in no sound server of its own.
   flake.nixosModules.audio = {
     services.pulseaudio.enable = false;
     security.rtkit.enable = true;

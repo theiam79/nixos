@@ -7,14 +7,8 @@
       # so it stays a plain NixOS module and can be regenerated verbatim.
       ./_hardware.nix
 
-      homeManager
-      nixSettings
-      boot
-      locale
-      networking
-      users
-      fonts
-      audio
+      base
+      rtcLocalTime
 
       niri
       firefox

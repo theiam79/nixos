@@ -16,6 +16,8 @@
     environment.systemPackages = with pkgs; [
       alacritty
       xwayland-satellite
+      # The brightness keys in config.kdl call it.
+      brightnessctl
     ];
   };
 
@@ -33,12 +35,22 @@
   # host's file. config.kdl ends with `include optional=true "host.kdl"`.
   #
   # Note: reads osConfig, so this assumes home-manager runs as a NixOS module.
-  flake.homeModules.niri = { config, lib, osConfig, ... }:
+  flake.homeModules.niri = { config, lib, pkgs, osConfig, ... }:
     let
       niriDir = "${config.home.homeDirectory}/nixos/config/niri";
     in
     {
       programs.fuzzel.enable = true;
+
+      # Bound to Super+Alt+L in config.kdl. Its PAM service comes from the
+      # NixOS niri module.
+      programs.swaylock.enable = true;
+
+      # Lock before suspend, so opening the lid lands on the lock screen.
+      services.swayidle = {
+        enable = true;
+        events.before-sleep = "${lib.getExe pkgs.swaylock} -f";
+      };
 
       xdg.configFile."niri".source = config.lib.file.mkOutOfStoreSymlink niriDir;
 
