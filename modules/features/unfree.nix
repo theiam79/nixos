@@ -7,7 +7,8 @@
   # conflict. So features never set it themselves -- they add their package
   # names here instead.
   flake.nixosModules.unfree = { lib, ... }: {
-    nixpkgs.config.allowUnfreePredicate = pkg:
+    nixpkgs.config.allowUnfreePredicate =
+      pkg:
       builtins.elem (lib.getName pkg) [
         "nvidia-x11"
         "nvidia-settings"

@@ -53,8 +53,8 @@
       device = "/dev/disk/by-uuid/706AFA166AF9D8B4";
       fsType = "ntfs3";
       options = [
-        "uid=1000"   # tyler
-        "gid=100"    # users
+        "uid=1000" # tyler
+        "gid=100" # users
         "umask=0022"
         # nofail so a missing or dirty disk cannot drop the machine into
         # emergency mode; automount defers it to first access.

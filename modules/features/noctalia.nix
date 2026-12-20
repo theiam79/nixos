@@ -11,9 +11,21 @@
       settings = {
         bar.main = {
           position = "top";
-          start = [ "cpu" "temp" "ram" "active_window" "media" ];
+          start = [
+            "cpu"
+            "temp"
+            "ram"
+            "active_window"
+            "media"
+          ];
           center = [ "workspaces" ];
-          end = [ "tray" "battery" "volume" "clock" "control-center" ];
+          end = [
+            "tray"
+            "battery"
+            "volume"
+            "clock"
+            "control-center"
+          ];
         };
 
         widget = {

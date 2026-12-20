@@ -35,7 +35,14 @@
   # host's file. config.kdl ends with `include optional=true "host.kdl"`.
   #
   # Note: reads osConfig, so this assumes home-manager runs as a NixOS module.
-  flake.homeModules.niri = { config, lib, pkgs, osConfig, ... }:
+  flake.homeModules.niri =
+    {
+      config,
+      lib,
+      pkgs,
+      osConfig,
+      ...
+    }:
     let
       niriDir = "${config.home.homeDirectory}/nixos/config/niri";
     in
@@ -54,12 +61,11 @@
 
       xdg.configFile."niri".source = config.lib.file.mkOutOfStoreSymlink niriDir;
 
-      home.activation.niriHostConfig =
-        lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-          if [ -d ${lib.escapeShellArg niriDir} ]; then
-            run ln -sfn "hosts/${osConfig.networking.hostName}.kdl" \
-              ${lib.escapeShellArg "${niriDir}/host.kdl"}
-          fi
-        '';
+      home.activation.niriHostConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        if [ -d ${lib.escapeShellArg niriDir} ]; then
+          run ln -sfn "hosts/${osConfig.networking.hostName}.kdl" \
+            ${lib.escapeShellArg "${niriDir}/host.kdl"}
+        fi
+      '';
     };
 }

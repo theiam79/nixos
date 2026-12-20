@@ -6,7 +6,13 @@
   # measured boot path is unchanged -- unlike chainloading a mirrored
   # bootloader. Going the other way needs nothing: NixOS stays first in
   # BootOrder, so a normal reboot from Windows lands back here.
-  flake.nixosModules.rebootToWindows = { config, lib, pkgs, ... }:
+  flake.nixosModules.rebootToWindows =
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       cfg = config.custom.rebootToWindows;
     in
@@ -30,7 +36,10 @@
 
           (pkgs.writeShellApplication {
             name = "reboot-to-windows";
-            runtimeInputs = with pkgs; [ efibootmgr systemd ];
+            runtimeInputs = with pkgs; [
+              efibootmgr
+              systemd
+            ];
             text = ''
               label=${lib.escapeShellArg cfg.entryLabel}
 

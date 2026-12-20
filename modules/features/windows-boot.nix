@@ -7,7 +7,13 @@
   # bootloaders stay isolated. Only needed where Windows lives on a separate
   # ESP that systemd-boot cannot read directly (it can only load binaries
   # from its own ESP or an XBOOTLDR partition on the same disk).
-  flake.nixosModules.windowsBoot = { config, lib, pkgs, ... }:
+  flake.nixosModules.windowsBoot =
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       cfg = config.custom.windowsBoot;
     in
@@ -34,7 +40,10 @@
         fileSystems.${cfg.mountPoint} = {
           device = "/dev/disk/by-uuid/${cfg.efiUuid}";
           fsType = "vfat";
-          options = [ "nofail" "umask=0077" ];
+          options = [
+            "nofail"
+            "umask=0077"
+          ];
         };
 
         # Re-syncs on every rebuild so Windows Update's bootloader changes get
