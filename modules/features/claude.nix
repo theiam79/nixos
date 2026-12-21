@@ -36,6 +36,7 @@
         permissions.deny = [
           "Read(~/.config/gh/**)"
           "Read(~/.ssh/**)"
+          "Read(~/.kube/**)"
         ];
         sandbox = {
           enabled = true;
@@ -62,6 +63,10 @@
           credentials.files = [
             {
               path = "~/.config/gh";
+              mode = "deny";
+            }
+            {
+              path = "~/.kube";
               mode = "deny";
             }
           ];
