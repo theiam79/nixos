@@ -3,6 +3,7 @@
   flake.homeModules.vidar = {
     imports = with self.homeModules; [
       shell
+      ghostty
       ssh
       git
       packages
