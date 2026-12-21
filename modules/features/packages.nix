@@ -11,6 +11,7 @@
       gcc
       bitwarden-desktop
       nvd
+      discord
     ];
   };
 }
