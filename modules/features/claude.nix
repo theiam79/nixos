@@ -37,6 +37,11 @@
           "Read(~/.config/gh/**)"
           "Read(~/.ssh/**)"
           "Read(~/.kube/**)"
+          "Bash(kubectl *)"
+          "Bash(flux *)"
+          "Bash(helm *)"
+          "Bash(kubelogin *)"
+          "Bash(bws *)"
         ];
         sandbox = {
           enabled = true;
