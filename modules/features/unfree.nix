@@ -7,6 +7,8 @@
         "bws"
         "claude-code"
         "docker-sbx"
+	"discord"
+        "discord-unwrapped"
         "nvidia-x11"
         "nvidia-settings"
         "nvidia-persistenced"
