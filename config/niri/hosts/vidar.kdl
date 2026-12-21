@@ -7,13 +7,8 @@
 // preferred one -- `niri msg outputs` should show 120 Hz.
 output "eDP-1" {
     scale 1.25
-    // Panel is 30-120 Hz adaptive sync. On-demand: VRR only while a window
-    // matching a variable-refresh-rate rule below is on screen.
-    variable-refresh-rate on-demand=true
-}
-
-window-rule {
-    match app-id="^firefox$"
-    match app-id=r#"^steam_app_"#
-    variable-refresh-rate true
+    // Panel is 30-120 Hz adaptive sync. Always-on: refresh follows redraws,
+    // dropping toward 30 Hz when idle or typing, 120 Hz for animations and
+    // cursor movement.
+    variable-refresh-rate
 }
