@@ -8,6 +8,7 @@
       locale
       networking
       users
+      shell
       fonts
       audio
     ];

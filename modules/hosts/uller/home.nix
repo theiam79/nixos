@@ -3,6 +3,7 @@
   flake.homeModules.uller = {
     imports = with self.homeModules; [
       shell
+      ghostty
       git
       packages
       niri
