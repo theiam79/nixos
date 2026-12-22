@@ -6,6 +6,7 @@
 
       base
       rtcLocalTime
+      unfree
 
       niri
       firefox

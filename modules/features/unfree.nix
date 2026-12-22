@@ -13,6 +13,8 @@
         "nvidia-settings"
         "nvidia-persistenced"
 
+        "vscode"
+
         "steam"
         "steam-unwrapped"
         "steam-run"

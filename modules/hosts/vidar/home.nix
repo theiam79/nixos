@@ -7,6 +7,7 @@
       ssh
       git
       packages
+      vscode
       devInit
       mise
       niri

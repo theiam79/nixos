@@ -6,6 +6,7 @@
       ghostty
       git
       packages
+      vscode
       niri
       noctalia
       mise
