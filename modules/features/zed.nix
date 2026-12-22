@@ -1,6 +1,7 @@
 { ... }:
 {
   flake.homeModules.zed = { ... }: {
+    home.shellAliases.zed = "zeditor";
     programs.zed-editor = {
       enable = true;
       extensions = [
