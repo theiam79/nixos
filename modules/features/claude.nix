@@ -36,6 +36,12 @@
         permissions.deny = [
           "Read(~/.config/gh/**)"
           "Read(~/.ssh/**)"
+          "Read(~/.kube/**)"
+          "Bash(kubectl *)"
+          "Bash(flux *)"
+          "Bash(helm *)"
+          "Bash(kubelogin *)"
+          "Bash(bws *)"
         ];
         sandbox = {
           enabled = true;
@@ -62,6 +68,10 @@
           credentials.files = [
             {
               path = "~/.config/gh";
+              mode = "deny";
+            }
+            {
+              path = "~/.kube";
               mode = "deny";
             }
           ];
