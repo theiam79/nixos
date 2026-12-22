@@ -8,6 +8,7 @@
       git
       packages
       vscode
+      zed
       devInit
       mise
       niri

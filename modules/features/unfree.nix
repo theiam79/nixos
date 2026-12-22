@@ -7,7 +7,7 @@
         "bws"
         "claude-code"
         "docker-sbx"
-	"discord"
+        "discord"
         "discord-unwrapped"
         "nvidia-x11"
         "nvidia-settings"
