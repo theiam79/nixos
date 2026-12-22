@@ -3,6 +3,7 @@
   flake.homeModules.devInit =
     { pkgs, ... }:
     {
+      home.sessionPath = [ "$HOME/.cargo/bin" ];
       programs.direnv = {
         enable = true;
         nix-direnv.enable = true;
