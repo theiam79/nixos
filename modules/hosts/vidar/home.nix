@@ -9,6 +9,7 @@
       packages
       vscode
       zed
+      commonstacks
       devInit
       mise
       niri
